@@ -12,10 +12,13 @@ import androidx.compose.ui.Modifier
 import com.hfad.chatbot.ui.theme.ChatBotTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val chatViewModel: ChatViewModel by viewModels {
+        ChatViewModelFactory(OpenAIService.create(Constants.KEY))
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val chatViewModel: ChatViewModel by viewModels()
         setContent {
             ChatBotTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->

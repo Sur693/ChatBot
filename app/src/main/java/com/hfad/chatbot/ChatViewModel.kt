@@ -5,11 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import retrofit2.HttpException
+import kotlinx.coroutines.CoroutineDispatcher
 
 class ChatViewModel(
-    private val api: OpenAIApi = OpenAIService.create(Constants.KEY)
+    private val api: OpenAIApi,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
     val messages = mutableStateListOf<ChatMessage>()
@@ -18,7 +19,7 @@ class ChatViewModel(
         messages.add(ChatMessage("user", question))
         messages.add(ChatMessage("assistant", "Печатает..."))
 
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(dispatcher) {
             try {
                 val requestMessages = listOf(
                     ChatMessage(
